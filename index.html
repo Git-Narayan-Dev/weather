@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WeatherNow</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>🌤 WeatherNow</h1>
+
+  <!-- Search Bar -->
+  <div class="search">
+    <input type="text" id="cityInput" placeholder="Enter city..." />
+    <button onclick="search()">Go</button>
+  </div>
+
+  <!-- Error & Loader -->
+  <p id="error"></p>
+  <div id="loader">⟳</div>
+
+  <!-- Current Weather Card -->
+  <div id="card">
+    <div class="city"  id="city"></div>
+    <div class="icon"  id="icon"></div>
+    <div class="temp"  id="temp"></div>
+    <div class="desc"  id="desc"></div>
+    <div class="stats">
+      <div class="stat"><div class="label">Humidity</div>    <div class="value" id="humidity"></div></div>
+      <div class="stat"><div class="label">Wind</div>        <div class="value" id="wind"></div></div>
+      <div class="stat"><div class="label">Feels Like</div>  <div class="value" id="feels"></div></div>
+      <div class="stat"><div class="label">Pressure</div>    <div class="value" id="pressure"></div></div>
+    </div>
+  </div>
+
+  <!-- 5-Day Forecast -->
+  <div id="forecast">
+    <h3>5-Day Forecast</h3>
+    <div class="fc-grid" id="fcGrid"></div>
+  </div>
+
+ <script src="script.js"></script>
+
+</body>
+</html>

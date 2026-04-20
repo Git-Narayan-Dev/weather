@@ -1,0 +1,108 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #1a1a2e;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 16px;
+    }
+
+    /* ── TITLE ── */
+    h1 { font-size: 2rem; margin-bottom: 20px; color: #e0e0ff; }
+
+    /* ── SEARCH BAR ── */
+    .search {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .search input {
+      padding: 10px 16px;
+      border-radius: 25px;
+      border: 2px solid #444;
+      background: #16213e;
+      color: #fff;
+      font-size: 1rem;
+      width: 220px;
+      outline: none;
+    }
+    .search input:focus { border-color: #7c6ff7; }
+    .search button {
+      padding: 10px 20px;
+      border-radius: 25px;
+      border: none;
+      background: #7c6ff7;
+      color: #fff;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .search button:hover { background: #6355e0; }
+
+    /* ── ERROR & LOADER ── */
+    #error   { color: #f87171; margin-bottom: 10px; font-size: 0.9rem; }
+    #loader  { display: none; margin: 20px 0; font-size: 1.5rem; animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── WEATHER CARD ── */
+    #card {
+      display: none;                     /* hidden until data loads */
+      background: #16213e;
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+      margin-top: 10px;
+    }
+    #card .city    { font-size: 1.5rem; font-weight: bold; }
+    #card .icon    { font-size: 5rem; margin: 10px 0; }
+    #card .temp    { font-size: 3.5rem; font-weight: bold; color: #a5b4fc; }
+    #card .desc    { text-transform: capitalize; color: #aaa; margin-bottom: 20px; }
+
+    /* ── STATS GRID ── */
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .stat {
+      background: #0f3460;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .stat .label { font-size: 0.7rem; color: #888; text-transform: uppercase; }
+    .stat .value { font-size: 1.1rem; font-weight: bold; margin-top: 4px; }
+
+    /* ── FORECAST ── */
+    #forecast {
+      display: none;
+      width: 100%;
+      max-width: 380px;
+      margin-top: 16px;
+    }
+    #forecast h3 { color: #aaa; font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+    .fc-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+    }
+    .fc-item {
+      background: #16213e;
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+    }
+    .fc-item .day  { font-size: 0.65rem; color: #888; }
+    .fc-item .ico  { font-size: 1.4rem; margin: 4px 0; }
+    .fc-item .hi   { font-size: 0.85rem; font-weight: bold; }
+    .fc-item .lo   { font-size: 0.75rem; color: #666; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 420px) {
+      .fc-grid { grid-template-columns: repeat(3, 1fr); }
+    }
